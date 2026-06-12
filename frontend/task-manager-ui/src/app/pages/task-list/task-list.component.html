@@ -1,0 +1,85 @@
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Gestion des tâches</h1>
+      <p>Consultez, filtrez, terminez ou supprimez vos tâches.</p>
+    </div>
+
+    <a routerLink="/tasks/new" class="add-button">
+      Nouvelle tâche
+    </a>
+  </div>
+
+  <div *ngIf="errorMessage" class="empty">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="empty">
+    Chargement des tâches...
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+    <div class="filters">
+      <div>
+        <label>Filtrer par statut</label>
+        <select (change)="onStatusChange($event)">
+          <option value="All">Tous</option>
+          <option value="ToDo">À faire</option>
+          <option value="InProgress">En cours</option>
+          <option value="Completed">Terminée</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Filtrer par priorité</label>
+        <select (change)="onPriorityChange($event)">
+          <option value="All">Toutes</option>
+          <option value="Low">Faible</option>
+          <option value="Medium">Moyenne</option>
+          <option value="High">Haute</option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="filteredTasks.length === 0" class="empty">
+      Aucune tâche trouvée.
+    </div>
+
+    <div class="task-card" *ngFor="let task of filteredTasks">
+      <div class="task-top">
+        <h2>{{ task.title }}</h2>
+
+        <span class="status">
+          {{ task.status }}
+        </span>
+      </div>
+
+      <p class="description">
+        {{ task.description || 'Aucune description.' }}
+      </p>
+
+      <div class="meta">
+        <span>Priorité : {{ task.priority }}</span>
+
+        <span *ngIf="task.dueDate">
+          Date limite : {{ task.dueDate | date:'short' }}
+        </span>
+      </div>
+
+      <div class="actions">
+        <button
+          class="complete-button"
+          (click)="completeTask(task.id)"
+          [disabled]="task.status === 'Completed'">
+          Terminer
+        </button>
+
+        <button
+          class="delete-button"
+          (click)="deleteTask(task.id)">
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

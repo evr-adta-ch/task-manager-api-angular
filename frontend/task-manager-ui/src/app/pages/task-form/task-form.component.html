@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Créer une tâche</h1>
+      <p>Ajoutez une nouvelle tâche à votre liste.</p>
+    </div>
+
+    <a routerLink="/tasks" class="back-link">
+      Retour
+    </a>
+  </div>
+
+  <form (ngSubmit)="createTask()">
+    <div class="form-group">
+      <label for="title">Titre *</label>
+      <input
+        id="title"
+        type="text"
+        name="title"
+        [(ngModel)]="task.title"
+        placeholder="Exemple : Réviser ASP.NET Core"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="task.description"
+        placeholder="Ajoutez une description..."
+        rows="5">
+      </textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="status">Statut</label>
+        <select
+          id="status"
+          name="status"
+          [(ngModel)]="task.status">
+          <option value="ToDo">À faire</option>
+          <option value="InProgress">En cours</option>
+          <option value="Completed">Terminée</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="priority">Priorité</label>
+        <select
+          id="priority"
+          name="priority"
+          [(ngModel)]="task.priority">
+          <option value="Low">Faible</option>
+          <option value="Medium">Moyenne</option>
+          <option value="High">Haute</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">Date limite</label>
+      <input
+        id="dueDate"
+        type="datetime-local"
+        name="dueDate"
+        [(ngModel)]="task.dueDate"
+      />
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Enregistrement...' : 'Créer la tâche' }}
+    </button>
+  </form>
+</div>
